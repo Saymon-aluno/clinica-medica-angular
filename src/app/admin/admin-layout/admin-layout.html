@@ -1,0 +1,29 @@
+<div class="d-flex" id="wrapper">
+    
+    <div id="sidebar-wrapper">
+        <div class="sidebar-heading">
+            <i class="bi bi-crosshair text-info me-2"></i> Med Clinical
+        </div>
+        
+        <div class="list-group list-group-flush">
+            <a routerLink="/admin/dashboard" routerLinkActive="active" class="list-group-item list-group-item-action">
+                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+            </a>
+            
+            <a routerLink="/admin/pacientes" routerLinkActive="active" class="list-group-item list-group-item-action">
+                <i class="bi bi-people me-2"></i> Pacientes
+            </a>
+        </div>
+        
+        <div class="mt-auto p-3 fixed-bottom" style="width: 250px;">
+            <a routerLink="/" class="btn btn-outline-light w-100">
+                <i class="bi bi-box-arrow-left me-2"></i> Sair
+            </a>
+        </div>
+    </div>
+
+    <div id="page-content-wrapper">
+        <router-outlet></router-outlet>
+    </div>
+    
+</div>

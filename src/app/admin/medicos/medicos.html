@@ -1,0 +1,180 @@
+<header class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3">Médicos</h1>
+        <p class="text-secondary">Gerencie a equipe médica da clínica</p>
+    </div>
+    <button class="btn btn-dark" (click)="abrirModalNovo()">
+        <i class="bi bi-plus-lg me-2"></i> Novo Médico
+    </button>
+</header>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    
+    <div class="col" *ngFor="let m of listaMedicos">
+        <div class="card h-100 p-3 shadow-sm text-dark bg-white border-0">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="d-flex align-items-center justify-content-center text-white me-3 rounded-circle fw-bold" 
+                         style="width: 50px; height: 50px; font-size: 1.2rem;"
+                         [ngClass]="m.status === 'Disponível' ? 'bg-primary' : 'bg-warning'">
+                        {{ getIniciais(m.nome) }}
+                    </div>
+                    <div>
+                        <h5 class="mb-0 fw-bold">{{ m.nome }}</h5>
+                        <p class="mb-0 small text-muted">{{ m.especialidade }}</p>
+                        <p class="mb-0 small text-muted">CRM {{ m.crm }}</p>
+                    </div>
+                </div>
+
+                <span class="badge mb-3 fw-bold p-2"
+                      [ngClass]="m.status === 'Disponível' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'">
+                    {{ m.status }}
+                </span>
+                
+                <ul class="list-unstyled small mb-3">
+                    <li class="mb-1"><i class="bi bi-phone me-2"></i> {{ m.telefone }}</li>
+                    <li class="mb-1"><i class="bi bi-envelope me-2"></i> {{ m.email }}</li>
+                    <li class="mb-1"><i class="bi bi-clock me-2"></i> {{ m.horario }}</li>
+                </ul>
+                
+                <div class="d-flex gap-2 mt-auto">
+                    <button class="btn btn-sm btn-outline-secondary flex-grow-1" (click)="abrirModalEditar(m)">Editar</button>
+                    <button class="btn btn-sm btn-outline-danger" (click)="prepararExclusao(m)">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="listaMedicos.length === 0" class="text-center p-5 text-muted">
+    Nenhum médico cadastrado.
+</div>
+
+
+<div class="modal fade" id="novoMedicoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Adicionar Novo Médico</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nome Completo</label>
+                        <input type="text" class="form-control" name="nome" [(ngModel)]="medicoForm.nome">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold">CRM</label>
+                            <input type="text" class="form-control" name="crm" [(ngModel)]="medicoForm.crm">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Especialidade</label>
+                            <input type="text" class="form-control" name="especialidade" [(ngModel)]="medicoForm.especialidade">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Telefone</label>
+                            <input type="text" class="form-control" name="telefone" [(ngModel)]="medicoForm.telefone">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Horário</label>
+                            <input type="text" class="form-control" name="horario" [(ngModel)]="medicoForm.horario">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" class="form-control" name="email" [(ngModel)]="medicoForm.email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <select class="form-select" name="status" [(ngModel)]="medicoForm.status">
+                            <option value="Disponível">Disponível</option>
+                            <option value="Ocupado">Ocupado</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-dark" (click)="salvar()">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editarMedicoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Editar Médico</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nome Completo</label>
+                        <input type="text" class="form-control" name="nomeEdit" [(ngModel)]="medicoForm.nome">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold">CRM</label>
+                            <input type="text" class="form-control" name="crmEdit" [(ngModel)]="medicoForm.crm">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Especialidade</label>
+                            <input type="text" class="form-control" name="especEdit" [(ngModel)]="medicoForm.especialidade">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Telefone</label>
+                            <input type="text" class="form-control" name="telEdit" [(ngModel)]="medicoForm.telefone">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Horário</label>
+                            <input type="text" class="form-control" name="horaEdit" [(ngModel)]="medicoForm.horario">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" class="form-control" name="emailEdit" [(ngModel)]="medicoForm.email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <select class="form-select" name="statusEdit" [(ngModel)]="medicoForm.status">
+                            <option value="Disponível">Disponível</option>
+                            <option value="Ocupado">Ocupado</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-dark" (click)="salvar()">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="excluirMedicoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Confirmar Exclusão</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir o médico <strong>{{ medicoForm.nome }}</strong>?</p>
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">Sim, Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
