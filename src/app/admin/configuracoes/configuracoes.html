@@ -1,0 +1,81 @@
+<header class="mb-4">
+    <h1 class="h3">Configurações</h1>
+    <p class="text-secondary">Gerencie os dados e preferências do sistema</p>
+</header>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 p-3 h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-4"><i class="bi bi-hospital me-2"></i> Dados da Clínica</h5>
+                <form (ngSubmit)="salvarDados()">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nome da Clínica</label>
+                        <input type="text" class="form-control" [(ngModel)]="clinica.nome" name="nome">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">CNPJ</label>
+                        <input type="text" class="form-control bg-light" [(ngModel)]="clinica.cnpj" name="cnpj" readonly>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Telefone</label>
+                            <input type="text" class="form-control" [(ngModel)]="clinica.telefone" name="tel">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email" class="form-control" [(ngModel)]="clinica.email" name="email">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Endereço</label>
+                        <input type="text" class="form-control" [(ngModel)]="clinica.endereco" name="end">
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-dark">Salvar Dados</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 p-3 h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-4"><i class="bi bi-sliders me-2"></i> Preferências</h5>
+                
+                <div class="mb-4">
+                    <label class="form-label fw-bold d-block mb-3">Notificações</label>
+                    
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="emailSwitch" 
+                               [(ngModel)]="config.notificacaoEmail">
+                        <label class="form-check-label" for="emailSwitch">Enviar lembretes por E-mail</label>
+                    </div>
+                    
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="smsSwitch" 
+                               [(ngModel)]="config.notificacaoSms">
+                        <label class="form-check-label" for="smsSwitch">Enviar confirmação por SMS</label>
+                    </div>
+                </div>
+
+                <hr class="text-secondary opacity-25">
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold d-block mb-3">Aparência</label>
+                    
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="temaSwitch" 
+                               [(ngModel)]="config.temaEscuro">
+                        <label class="form-check-label" for="temaSwitch">Modo Escuro (Beta)</label>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-auto">
+                    <button class="btn btn-outline-dark" (click)="salvarPreferencias()">Atualizar Preferências</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

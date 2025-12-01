@@ -1,0 +1,158 @@
+<header class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3">Consultas</h1>
+        <p class="text-secondary">Gerencie os agendamentos da clínica</p>
+    </div>
+    <button class="btn btn-dark" (click)="abrirModalNovo()">
+        <i class="bi bi-plus-lg me-2"></i> Nova Consulta
+    </button>
+</header>
+
+<ul class="nav nav-pills mb-4 bg-white p-2 rounded shadow-sm d-inline-flex">
+    <li class="nav-item">
+        <button class="nav-link" [class.active]="filtroAtual === 'Todas'" (click)="filtrar('Todas')">
+            Todas
+        </button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" [class.active]="filtroAtual === 'Agendada'" (click)="filtrar('Agendada')">
+            Agendadas
+        </button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" [class.active]="filtroAtual === 'Em Andamento'" (click)="filtrar('Em Andamento')">
+            Em Andamento
+        </button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" [class.active]="filtroAtual === 'Concluída'" (click)="filtrar('Concluída')">
+            Concluídas
+        </button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" [class.active]="filtroAtual === 'Cancelada'" (click)="filtrar('Cancelada')">
+            Canceladas
+        </button>
+    </li>
+</ul>
+
+<div class="card p-3 shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table align-middle table-hover">
+            <thead class="border-bottom">
+                <tr>
+                    <th style="width: 15%">Data & Hora</th>
+                    <th style="width: 20%">Paciente</th>
+                    <th style="width: 20%">Médico</th>
+                    <th style="width: 15%">Tipo</th>
+                    <th style="width: 15%">Status</th>
+                    <th style="width: 15%">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let c of consultasFiltradas">
+                    <td>
+                        <i class="bi bi-calendar me-1 text-muted"></i> {{ c.data | date:'dd/MM/yyyy' }}<br>
+                        <i class="bi bi-clock me-1 text-muted"></i> {{ c.horario }}
+                    </td>
+                    <td><span class="fw-bold">{{ c.paciente }}</span></td>
+                    <td>{{ c.medico }}</td>
+                    <td>{{ c.tipo }}</td>
+                    <td>
+                        <span class="badge fw-normal px-3 py-2 rounded-pill"
+                            [ngClass]="{
+                                'bg-primary-subtle text-primary': c.status === 'Agendada',
+                                'bg-warning-subtle text-warning': c.status === 'Em Andamento',
+                                'bg-success-subtle text-success': c.status === 'Concluída',
+                                'bg-danger-subtle text-danger': c.status === 'Cancelada'
+                            }">
+                            {{ c.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-secondary me-1" (click)="abrirModalEditar(c)">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button *ngIf="c.status !== 'Cancelada'" class="btn btn-sm btn-outline-danger" (click)="cancelarConsulta(c)">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div *ngIf="consultasFiltradas.length === 0" class="text-center p-5 text-muted">
+            Nenhuma consulta encontrada neste filtro.
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="novaConsultaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">
+                    {{ consultaForm.id === 0 ? 'Agendar Nova Consulta' : 'Editar Consulta' }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Paciente</label>
+                            <select class="form-select" name="paciente" [(ngModel)]="consultaForm.paciente">
+                                <option value="">Selecione o paciente...</option>
+                                <option *ngFor="let p of listaPacientes" [value]="p.nome">{{ p.nome }}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Médico</label>
+                            <select class="form-select" name="medico" [(ngModel)]="consultaForm.medico">
+                                <option value="">Selecione o médico...</option>
+                                <option *ngFor="let m of listaMedicos" [value]="m.nome">{{ m.nome }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Data</label>
+                            <input type="date" class="form-control" name="data" [(ngModel)]="consultaForm.data">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Horário</label>
+                            <input type="time" class="form-control" name="horario" [(ngModel)]="consultaForm.horario">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tipo de Consulta</label>
+                        <select class="form-select" name="tipo" [(ngModel)]="consultaForm.tipo">
+                            <option value="">Selecione...</option>
+                            <option value="Consulta Geral">Consulta Geral</option>
+                            <option value="Cardiologia">Cardiologia</option>
+                            <option value="Pediatria">Pediatria</option>
+                            <option value="Retorno">Retorno</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <select class="form-select w-50" name="status" [(ngModel)]="consultaForm.status">
+                            <option value="Agendada">Agendada</option>
+                            <option value="Em Andamento">Em Andamento</option>
+                            <option value="Concluída">Concluída</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-dark" (click)="salvar()">Salvar Agendamento</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

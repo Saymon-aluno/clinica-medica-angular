@@ -1,0 +1,61 @@
+<main class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4 text-center">
+
+                <div class="mb-5 text-dark">
+                    <i class="bi bi-stethoscope fs-1 mb-2 text-primary"></i>
+                    <h1 class="h3 mb-0">Med Clinical</h1>
+                    <p class="text-secondary">Sistema Administrativo</p>
+                </div>
+
+                <div class="card p-4 shadow-lg rounded-3 border-0 bg-white text-dark">
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-4">Acessar Sistema</h2>
+                        
+                        <form (ngSubmit)="logar()">
+                            <div class="mb-3 text-start">
+                                <label class="visually-hidden">Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control border-start-0" placeholder="admin@clinica.com" 
+                                           [(ngModel)]="email" name="email" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 text-start">
+                                <label class="visually-hidden">Senha</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control border-start-0" placeholder="admin123" 
+                                           [(ngModel)]="senha" name="senha" required>
+                                </div>
+                            </div>
+
+                            <div *ngIf="erro" class="alert alert-danger py-2 small">
+                                Credenciais inválidas.
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-dark btn-lg">Entrar</button>
+                            </div>
+                        </form>
+
+                        <div class="alert alert-info-subtle text-start p-3 mt-4 mb-0" role="alert">
+                            <strong>Login de Teste:</strong><br>
+                            admin@clinica.com <br>
+                            admin123
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <a routerLink="/" class="text-decoration-none text-secondary small">
+                        <i class="bi bi-arrow-left me-1"></i> Voltar ao site
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>

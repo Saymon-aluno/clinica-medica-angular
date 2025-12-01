@@ -1,0 +1,245 @@
+<header class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3">Pacientes</h1>
+        <p class="text-secondary">Gerencie o cadastro de pacientes</p>
+    </div>
+    <button class="btn btn-dark" (click)="abrirModalNovo()">
+        <i class="bi bi-plus-lg me-2"></i> Novo Paciente
+    </button>
+</header>
+
+<div class="input-group mb-4 shadow-sm">
+    <span class="input-group-text bg-white border-0"><i class="bi bi-search"></i></span>
+    <input type="text" class="form-control border-0 p-3" 
+           [(ngModel)]="termoBusca" (input)="filtrar()"
+           placeholder="Buscar paciente por nome, CPF ou telefone...">
+</div>
+
+<div class="card p-3 shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table align-middle table-hover">
+            <thead class="border-bottom">
+                <tr>
+                    <th style="width: 20%">Nome / Gênero</th>
+                    <th style="width: 15%">CPF</th>
+                    <th style="width: 5%">Idade</th>
+                    <th style="width: 20%">Contato</th>
+                    <th style="width: 25%">Endereço</th>
+                    <th style="width: 10%">Status</th>
+                    <th style="width: 5%">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of pacientesFiltrados">
+                    <td>
+                        <span class="fw-bold">{{ p.nome }}</span><br>
+                        <span class="badge bg-light text-dark border fw-normal mt-1">{{ p.genero }}</span>
+                    </td>
+                    <td class="text-nowrap">{{ p.cpf }}</td>
+                    <td>{{ p.idade }}</td>
+                    <td>
+                        <div class="d-flex flex-column">
+                            <span class="small"><i class="bi bi-phone me-1"></i> {{ p.telefone }}</span>
+                            <span class="small text-muted"><i class="bi bi-envelope me-1"></i> {{ p.email }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="small">{{ p.logradouro }}, {{ p.numero }}</span><br>
+                        <span class="small text-muted">{{ p.cidade }} - {{ p.uf }}</span>
+                    </td>
+                    <td>
+                        <span class="badge fw-normal px-3 py-2 rounded-pill"
+                              [ngClass]="p.status === 'ativo' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'">
+                            {{ p.status | titlecase }}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-secondary me-1" (click)="abrirModalEditar(p)">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" (click)="prepararExclusao(p)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div *ngIf="pacientesFiltrados.length === 0" class="text-center p-4 text-muted">
+            Nenhum paciente encontrado.
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="novoPacienteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Cadastrar Novo Paciente</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <h6 class="text-muted border-bottom pb-2 mb-3">Dados Pessoais</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">Nome Completo</label>
+                            <input type="text" class="form-control" name="nome" [(ngModel)]="pacienteForm.nome">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Idade</label>
+                            <input type="number" class="form-control" name="idade" [(ngModel)]="pacienteForm.idade">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">CPF</label>
+                            <input type="text" class="form-control" name="cpf" [(ngModel)]="pacienteForm.cpf">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Gênero</label>
+                            <select class="form-select" name="genero" [(ngModel)]="pacienteForm.genero">
+                                <option value="">Selecione...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Feminino">Feminino</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Telefone</label>
+                            <input type="tel" class="form-control" name="telefone" [(ngModel)]="pacienteForm.telefone">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email" class="form-control" name="email" [(ngModel)]="pacienteForm.email">
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted border-bottom pb-2 mb-3">Endereço</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">CEP</label>
+                            <input type="text" class="form-control" name="cep" [(ngModel)]="pacienteForm.cep">
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-label fw-bold">Logradouro</label>
+                            <input type="text" class="form-control" name="logradouro" [(ngModel)]="pacienteForm.logradouro">
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Número</label>
+                            <input type="text" class="form-control" name="numero" [(ngModel)]="pacienteForm.numero">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Bairro</label>
+                            <input type="text" class="form-control" name="bairro" [(ngModel)]="pacienteForm.bairro">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold">Cidade</label>
+                            <input type="text" class="form-control" name="cidade" [(ngModel)]="pacienteForm.cidade">
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-dark" (click)="salvar()">Salvar Paciente</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editarPacienteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Editar Paciente</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <h6 class="text-muted border-bottom pb-2 mb-3">Dados Pessoais</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">Nome Completo</label>
+                            <input type="text" class="form-control" name="nomeEdit" [(ngModel)]="pacienteForm.nome">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Idade</label>
+                            <input type="number" class="form-control" name="idadeEdit" [(ngModel)]="pacienteForm.idade">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">CPF</label>
+                            <input type="text" class="form-control" name="cpfEdit" [(ngModel)]="pacienteForm.cpf">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Gênero</label>
+                            <select class="form-select" name="generoEdit" [(ngModel)]="pacienteForm.genero">
+                                <option value="Masculino">Masculino</option>
+                                <option value="Feminino">Feminino</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Telefone</label>
+                            <input type="tel" class="form-control" name="telefoneEdit" [(ngModel)]="pacienteForm.telefone">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email" class="form-control" name="emailEdit" [(ngModel)]="pacienteForm.email">
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted border-bottom pb-2 mb-3">Endereço</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">CEP</label>
+                            <input type="text" class="form-control" name="cepEdit" [(ngModel)]="pacienteForm.cep">
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-label fw-bold">Logradouro</label>
+                            <input type="text" class="form-control" name="logradouroEdit" [(ngModel)]="pacienteForm.logradouro">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <select class="form-select w-50" name="statusEdit" [(ngModel)]="pacienteForm.status">
+                            <option value="ativo">Ativo</option>
+                            <option value="inativo">Inativo</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-dark" (click)="salvar()">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="excluirPacienteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Confirmar Exclusão</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir o paciente <strong>{{ pacienteForm.nome }}</strong>?</p>
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">Sim, Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

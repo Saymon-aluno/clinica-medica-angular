@@ -1,0 +1,59 @@
+/* admin-layout.component.css */
+#wrapper {
+    overflow-x: hidden;
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 250px;
+    background-color: #0d1117; /* Cor escura do seu tema */
+    position: fixed;
+    z-index: 1000;
+    transition: all 0.3s;
+}
+
+#page-content-wrapper {
+    width: 100%;
+    margin-left: 250px; /* Empurra o conteúdo para não ficar embaixo do menu */
+    padding: 0;
+    background-color: #f8f9fa;
+    transition: all 0.3s;
+}
+
+/* Estilo dos Links do Menu */
+.sidebar-heading {
+    padding: 1.5rem;
+    font-size: 1.2rem;
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.list-group-item {
+    background-color: transparent;
+    color: #ccc;
+    border: none;
+    padding: 1rem 1.5rem;
+    text-decoration: none; /* Remove sublinhado */
+}
+
+.list-group-item:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+    cursor: pointer;
+}
+
+/* Quando o link está ativo (página atual) */
+.active {
+    background-color: #0d6efd;
+    color: white !important;
+    font-weight: bold;
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    #sidebar-wrapper { margin-left: -250px; }
+    #page-content-wrapper { margin-left: 0; }
+}
